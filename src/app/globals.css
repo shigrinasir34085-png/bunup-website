@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-accent: "Times New Roman", Times, Georgia, serif;
+}
+
+/* Smooth levitation for hero cutout product */
+@keyframes heroLevitate {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-levitate {
+  animation: heroLevitate 4.8s ease-in-out infinite;
+}
+
+/* Floating atmospheric particles around the product */
+@keyframes heroFloatParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(6px, -22px, 0) scale(1.18);
+    opacity: 0.82;
+  }
+}
+
+.hero-float-particle {
+  animation: heroFloatParticle 4.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars on horizontal/vertical thumbnail strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
